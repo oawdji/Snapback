@@ -17,6 +17,10 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
 })
 
 async function handleCaptureRequest(): Promise<CapturedPage> {
+  // Wait for the page to finish rendering: capturing right after navigation
+  // gets an SPA shell (empty DOM) — that's the "refresh and it works" case.
+  await waitForPageReady()
+
   // F7: scroll the page so lazy-loaded images actually load before capture.
   await triggerLazyLoad()
 
@@ -30,11 +34,45 @@ async function handleCaptureRequest(): Promise<CapturedPage> {
   })) as InlineResourcesResult
   applyInlining(inlined)
 
-  return {
+  let captured: CapturedPage = {
     html: document.documentElement.outerHTML,
     url: location.href,
     title: document.title,
   }
+
+  // SPA hydration race: the DOM may still be an empty shell moments after
+  // load. If the captured page looks like a shell, retry once after a delay.
+  if (looksLikeShell(captured.html)) {
+    await sleep(800)
+    await triggerLazyLoad()
+    captured = {
+      html: document.documentElement.outerHTML,
+      url: location.href,
+      title: document.title,
+    }
+  }
+
+  return captured
+}
+
+/** Waits until the document is fully loaded (or 2s cap). */
+function waitForPageReady(): Promise<void> {
+  if (document.readyState === 'complete') return Promise.resolve()
+  return new Promise((resolve) => {
+    const timer = setTimeout(resolve, 2000)
+    const onReady = () => {
+      clearTimeout(timer)
+      resolve()
+    }
+    window.addEventListener('load', onReady, { once: true })
+  })
+}
+
+/** True when the captured HTML is an unhydrated SPA shell (no real content). */
+function looksLikeShell(html: string): boolean {
+  if (html.length > 20_000) return false // real pages carry markup
+  const text = document.body?.innerText?.trim() ?? ''
+  return text.length < 80 // shells have little or no rendered text
 }
 
 /** Smoothly scroll top→bottom so lazy images load, then return to the top. */
