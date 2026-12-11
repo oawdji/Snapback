@@ -15,13 +15,13 @@ your timeline of saved pages and compare how they changed.
 
 ![popup timeline](photos/Snipaste_2026-12-11_14-17-21.png)
 
-**Auto-tracking cards** — status dot, click-to-rename title, toggle switch
+**Compare side by side** — two versions of a page rendered next to each other
 
-![tracking cards](photos/Snipaste_2026-12-11_14-17-51.png)
+![compare side by side](photos/Snipaste_2026-12-11_14-17-51.png)
 
-**Schedule modal** — daily/weekly picker with a directly typable time input
+**Text diff** — old text left / new text right with line-level coloring
 
-![schedule modal](photos/Snipaste_2026-12-11_14-18-06.png)
+![text diff](photos/Snipaste_2026-12-11_14-18-06.png)
 
 ### Features
 
@@ -146,13 +146,13 @@ a Chrome window pops up briefly per run.
 
 ![popup timeline](photos/Snipaste_2026-12-11_14-17-21.png)
 
-**追踪卡片** — 状态点、点击改名标题、开关
+**并排对比** — 同一页面两个版本左右并排渲染
 
-![tracking cards](photos/Snipaste_2026-12-11_14-17-51.png)
+![compare side by side](photos/Snipaste_2026-12-11_14-17-51.png)
 
-**调度弹窗** — 每日/每周选择 + 可直接输入的时间框
+**文本差异** — 左旧右新，行级高亮（红=删除，绿=新增）
 
-![schedule modal](photos/Snipaste_2026-12-11_14-18-06.png)
+![text diff](photos/Snipaste_2026-12-11_14-18-06.png)
 
 ### 功能
 
