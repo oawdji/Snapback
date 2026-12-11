@@ -7,3 +7,6 @@ test-results/
 playwright-report/
 screenshots/
 *.log
+
+dist.crx
+dist.pem
