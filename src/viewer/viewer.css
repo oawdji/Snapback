@@ -1,0 +1,360 @@
+:root {
+  color-scheme: dark; /* native widgets (select popups, time pickers) follow the theme */
+  --bg: #12141c;
+  --bg-elevated: #1a1d29;
+  --border: #262a3a;
+  --border-strong: #343a52;
+  --text: #e9eaf2;
+  --muted: #8b90a8;
+  --accent: #7dcfff;
+  --accent-dim: rgba(125, 207, 255, 0.14);
+  --add: #7ddc9a;
+  --remove: #ff8fa3;
+  --radius: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* `display: flex` on .side-by-side would otherwise override the hidden
+   attribute's display:none — guard every hidden element explicitly. */
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  font: 13px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ---------- toolbar ---------- */
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+/* Visual grouping: back | prev title next | compare export open */
+.tb-divider {
+  flex: none;
+  width: 1px;
+  height: 20px;
+  background: var(--border);
+}
+
+.tool-btn {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 15px;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.tool-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tool-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+  /* Disabled buttons swallow mouse events, so hover never reaches them —
+     let events pass through to the wrapper span that carries the tooltip. */
+  pointer-events: none;
+}
+
+.tb-wrap {
+  flex: none;
+  display: inline-flex;
+}
+
+.tool-btn.wide {
+  width: auto;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.toolbar-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.snap-title {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
+.snap-meta {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* ---------- compare controls ---------- */
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-elevated);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.controls select {
+  flex: 1;
+  max-width: 340px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 12px;
+}
+
+.controls select:hover {
+  border-color: var(--border-strong);
+}
+
+/* ---------- status ---------- */
+
+.viewer-status {
+  margin: 0;
+  padding: 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ---------- snapshot frame ---------- */
+
+.frame {
+  flex: 1;
+  width: 100%;
+  border: none;
+  background: #fff;
+}
+
+/* ---------- scrubber ---------- */
+
+.scrubber-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--bg-elevated);
+}
+
+.scrubber-row input[type="range"] {
+  flex: 1;
+  accent-color: var(--accent);
+  height: 4px;
+}
+
+.scrubber-label {
+  flex: none;
+  min-width: 64px;
+  text-align: right;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* ---------- side-by-side compare ---------- */
+
+.side-by-side {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.pane {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.pane::-webkit-scrollbar {
+  width: 8px;
+}
+
+.pane::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.pane::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+
+.pane::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+.pane + .pane {
+  border-left: 1px solid var(--border);
+}
+
+.pane-head {
+  padding: 6px 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Width-fit scaling: the snapshot renders at its natural 1280px width and
+   height (measured after load), scaled down by pane width. The wrapper
+   height is set by JS to contentH * scale; the pane scrolls when taller. */
+.pane-scale {
+  position: relative;
+  flex: none;
+  width: 100%;
+  overflow: hidden;
+  /* margin:auto centers short pages vertically; when the wrapper is
+     taller than the pane the auto margins collapse to zero and the pane
+     scrolls normally (no clipped-top flexbox trap). */
+  margin: auto 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+.pane-frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  border: none;
+  background: #fff;
+  transform: scale(var(--pane-scale, 1));
+  transform-origin: top left;
+}
+
+/* ---------- diff output ---------- */
+
+.diff-output {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  padding: 12px;
+  background: var(--bg);
+}
+
+.diff-cols {
+  display: flex;
+  gap: 12px;
+  height: 100%;
+}
+
+.diff-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.diff-col + .diff-col {
+  border-left: 1px solid var(--border);
+}
+
+.diff-col-head {
+  padding: 6px 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.diff-pre {
+  flex: 1;
+  margin: 0;
+  padding: 12px 16px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font: 12.5px/1.6 "Cascadia Code", Consolas, monospace;
+  color: var(--text);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+.diff-line {
+  white-space: pre-wrap;
+}
+
+.diff-line-added {
+  background: rgba(125, 220, 154, 0.12);
+  border-left: 3px solid var(--add);
+  padding-left: 8px;
+}
+
+.diff-line-removed {
+  background: rgba(255, 143, 163, 0.1);
+  border-left: 3px solid var(--remove);
+  padding-left: 8px;
+}
+
+.diff-pre::-webkit-scrollbar {
+  width: 8px;
+}
+
+.diff-pre::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+
+/* ---------- scrollbars ---------- */
+
+.diff-output::-webkit-scrollbar {
+  width: 10px;
+}
+
+.diff-output::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 5px;
+}
+
+.diff-output::-webkit-scrollbar-track {
+  background: transparent;
+}

@@ -1,0 +1,13 @@
+{
+  "extName": {
+    "message": "Snapback — 网页快照",
+    "description": "Extension name shown in the browser."
+  },
+  "extShortName": {
+    "message": "Snapback"
+  },
+  "extDescription": {
+    "message": "把当前网页保存为完全离线的快照，浏览你保存页面的时间线，对比页面变化。",
+    "description": "Extension description shown in the store."
+  }
+}

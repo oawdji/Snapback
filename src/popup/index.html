@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Snapback</title>
+    <link rel="stylesheet" href="timeline.css" />
+  </head>
+  <body>
+    <header class="header">
+      <h1>Snapback</h1>
+      <div class="header-actions">
+        <button id="lang-btn" class="lang-btn" title="Switch language"></button>
+        <button id="save-btn" class="save-btn"></button>
+      </div>
+    </header>
+    <div class="search-row">
+      <input id="search-box" class="search-box" type="search" placeholder="Search title or URL…" />
+      <button id="track-btn" class="track-btn" title="Track the current page for automatic daily snapshots">＋ Track page</button>
+    </div>
+    <p id="status" class="status" hidden></p>
+    <ul id="timeline" class="timeline"></ul>
+    <section id="tracking-section" class="tracking-section" hidden>
+      <div class="tracking-head">Tracked pages</div>
+      <ul id="tracking-list" class="tracking-list"></ul>
+    </section>
+    <footer id="stats" class="stats">
+      <span id="stats-text"></span>
+      <button id="cleanup-btn" class="cleanup-btn" title="Delete the oldest snapshots until storage is smaller">Clean up</button>
+    </footer>
+    <script type="module" src="popup.ts"></script>
+  </body>
+</html>

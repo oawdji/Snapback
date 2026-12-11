@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Snapback Viewer</title>
+    <link rel="stylesheet" href="viewer.css" />
+  </head>
+  <body>
+    <header class="toolbar">
+      <button id="back-btn" class="tool-btn" title="Back to timeline">←</button>
+      <span class="tb-wrap" id="prev-wrap"><button id="prev-btn" class="tool-btn" title="Previous snapshot">‹</button></span>
+      <div class="toolbar-info">
+        <span id="snap-title" class="snap-title"></span>
+        <span id="snap-meta" class="snap-meta"></span>
+      </div>
+      <span class="tb-wrap" id="next-wrap"><button id="next-btn" class="tool-btn" title="Next snapshot">›</button></span>
+      <span class="tb-divider" id="tb-divider" aria-hidden="true"></span>
+      <span class="tb-wrap" id="compare-wrap"><button id="compare-btn" class="tool-btn" title="Compare two snapshots" hidden>⇄</button></span>
+      <button id="export-btn" class="tool-btn" title="Export snapshot as a standalone .html file">⤓</button>
+      <button id="open-original" class="tool-btn" title="Open original URL">↗</button>
+      <button id="lang-btn" class="tool-btn" title="Switch language"></button>
+    </header>
+
+    <!-- Compare mode controls (shown only with #compare in the URL) -->
+    <div id="compare-controls" class="controls" hidden>
+      <label><span id="from-label"></span> <select id="from-select"></select></label>
+      <label><span id="to-label"></span> <select id="to-select"></select></label>
+      <button id="mode-btn" class="tool-btn wide" title="Toggle comparison layout"></button>
+      <button id="refresh-btn" class="tool-btn wide" title="Recompute diff"></button>
+    </div>
+
+    <p id="viewer-status" class="viewer-status" hidden></p>
+
+    <!-- View mode -->
+    <iframe id="frame" class="frame" sandbox="allow-same-origin"></iframe>
+
+    <!-- Side-by-side mode: the two snapshots rendered as real pages -->
+    <div id="side-by-side" class="side-by-side" hidden>
+      <div class="pane">
+        <div class="pane-head"><span id="left-label" class="pane-label"></span></div>
+        <div class="pane-scale" id="left-scale">
+          <iframe id="left-frame" class="pane-frame" sandbox="allow-same-origin"></iframe>
+        </div>
+      </div>
+      <div class="pane">
+        <div class="pane-head"><span id="right-label" class="pane-label"></span></div>
+        <div class="pane-scale" id="right-scale">
+          <iframe id="right-frame" class="pane-frame" sandbox="allow-same-origin"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- Text diff mode: old text left, new text right -->
+    <div id="diff-output" class="diff-output" hidden>
+      <div class="diff-cols">
+        <div class="diff-col">
+          <div class="diff-col-head" id="diff-old-label"></div>
+          <pre id="diff-old" class="diff-pre"></pre>
+        </div>
+        <div class="diff-col">
+          <div class="diff-col-head" id="diff-new-label"></div>
+          <pre id="diff-new" class="diff-pre"></pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- F13: scrubber over all snapshots of this page -->
+    <div id="scrubber-row" class="scrubber-row" hidden>
+      <input id="scrubber" type="range" min="0" max="1" value="0" step="1" />
+      <span id="scrubber-label" class="scrubber-label"></span>
+    </div>
+
+    <script type="module" src="viewer.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "extName": {
+    "message": "Snapback — Web Page Snapshot",
+    "description": "Extension name shown in the browser."
+  },
+  "extShortName": {
+    "message": "Snapback"
+  },
+  "extDescription": {
+    "message": "Save the current page as a fully offline snapshot. Browse your timeline of saved pages and compare how they changed.",
+    "description": "Extension description shown in the store."
+  }
+}
