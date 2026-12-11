@@ -384,29 +384,29 @@ body {
   overflow-y: auto;
 }
 
+/* Same card language as snapshot items: one row, dot | main | actions. */
 .tracking-item {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  align-items: center;
+  gap: 10px;
   margin: 4px 10px;
-  padding: 8px 12px;
+  padding: 8px 10px;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--bg-elevated);
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: border-color 0.15s ease, transform 0.1s ease, opacity 0.2s ease;
+}
+
+.tracking-item:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
 }
 
 /* Delete animation: fade + shrink, then the row is removed. */
 .tracking-item.removing {
   opacity: 0;
   transform: scale(0.96);
-}
-
-/* Title row: status dot + editable title + toggle switch. */
-.tracking-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
 }
 
 .tracking-status {
@@ -421,16 +421,20 @@ body {
   background: var(--muted);
 }
 
-.tracking-title {
+.tracking-main {
   flex: 1;
   min-width: 0;
+}
+
+.tracking-title {
+  display: block;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   font-weight: 600;
   font-size: 12.5px;
   cursor: text;
-  transition: color 0.15s ease, opacity 0.15s ease;
+  transition: color 0.15s ease;
 }
 
 .tracking-title:hover {
@@ -443,8 +447,7 @@ body {
 }
 
 .tracking-rename-input {
-  flex: 1;
-  min-width: 0;
+  width: 100%;
   background: var(--bg);
   border: 1px solid var(--accent);
   border-radius: 6px;
@@ -456,11 +459,28 @@ body {
   outline: none;
 }
 
-/* Toggle switch (replaces the bare checkbox). */
+.tracking-meta {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Right side: toggle switch, settings menu, delete (hover-revealed). */
+.tracking-actions {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Toggle switch. */
 .tracking-toggle {
   appearance: none;
   -webkit-appearance: none;
-  flex: none;
   position: relative;
   width: 34px;
   height: 18px;
@@ -490,19 +510,7 @@ body {
   transform: translateX(16px);
 }
 
-/* Sub row: domain + schedule summary + menu button. */
-.tracking-sub {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding-left: 18px;
-  font-size: 11px;
-  color: var(--muted);
-}
-
 .tracking-menu-btn {
-  margin-left: auto;
-  flex: none;
   border: none;
   background: transparent;
   color: var(--muted);
@@ -517,46 +525,135 @@ body {
   color: var(--accent);
 }
 
-/* Expandable menu: schedule editing + delete; animated entrance. */
-.tracking-menu {
+/* Schedule editing lives in a small modal (keeps the card clean). */
+.sb-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
   display: none;
-  flex-direction: column;
-  gap: 6px;
-  padding-top: 10px;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(2px);
 }
 
-.tracking-item.open .tracking-menu {
+.sb-modal-overlay.open {
   display: flex;
-  animation: menuIn 0.2s ease;
+  animation: sbFade 0.15s ease;
 }
 
-@keyframes menuIn {
+.sb-modal {
+  width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  animation: sbPop 0.18s ease;
+}
+
+.sb-modal-title {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.sb-modal-select,
+.sb-modal-time {
+  width: 100%; /* inputs default to ~20ch; stretch them to match the selects */
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font: inherit;
+  font-size: 12.5px;
+  padding: 7px 10px;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.sb-modal-select:focus,
+.sb-modal-time:focus {
+  border-color: var(--accent);
+}
+
+.sb-modal-time.invalid {
+  border-color: var(--danger);
+}
+
+.sb-modal-error {
+  font-size: 11px;
+  color: var(--danger);
+}
+
+/* The error line only takes space when there is an error. */
+.sb-modal-error:not(:empty) {
+  min-height: 14px;
+}
+
+.sb-modal-footer {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.sb-modal-delete {
+  flex: 1;
+  height: 34px;
+  border: 1px solid rgba(255, 107, 129, 0.5);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--danger);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.sb-modal-delete:hover {
+  background: rgba(255, 107, 129, 0.12);
+}
+
+.sb-modal-close {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.sb-modal-close:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+@keyframes sbFade {
   from {
     opacity: 0;
-    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sbPop {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
   }
   to {
     opacity: 1;
     transform: none;
   }
-}
-
-.tracking-delete {
-  align-self: flex-start;
-  border: 1px solid rgba(255, 107, 129, 0.5);
-  border-radius: 6px;
-  background: transparent;
-  color: var(--danger);
-  font: inherit;
-  font-size: 11px;
-  font-weight: 600;
-  padding: 3px 14px;
-  cursor: pointer;
-  transition: background 0.15s ease;
-}
-
-.tracking-delete:hover {
-  background: rgba(255, 107, 129, 0.12);
 }
 
 /* ---------- footer ---------- */

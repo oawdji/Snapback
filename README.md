@@ -7,15 +7,18 @@ your timeline of saved pages and compare how they changed.
 
 - **One-click snapshot** — the rendered DOM (not just the URL) is captured and stored locally
 - **Local timeline** — grouped, searchable history in the popup, nothing leaves your machine
-- **Offline viewer** — snapshots render with zero network requests (M3)
-- **Change diff** — compare two snapshots of the same page, highlighted (M4)
+- **Offline viewer** — snapshots render with zero network requests
+- **Change diff** — compare two snapshots of the same page, highlighted
+- **Auto-track** — scheduled daily/weekly captures (pick the weekday and time)
+- **Timeline scrubber** — slide through all snapshots of a page
+- **Export & share** — download a snapshot as a standalone `.html` file that opens anywhere, offline
 - **Bilingual UI** — Chinese/English toggle in the popup and viewer; the
   extension name/description follows the browser language via `_locales`
 
 ## Tech stack
 
 TypeScript (strict) · Vite + @crxjs/vite-plugin · Manifest V3 · IndexedDB (idb) ·
-dual-platform: Chrome ≥ 120 / Edge / Firefox ≥ 121
+dual-platform: Chrome ≥ 120 / Edge
 
 ## Setup
 
@@ -29,12 +32,6 @@ npm run dev        # development build with HMR → dist/
 1. Run `npm run dev` (or `npm run build`)
 2. Open `chrome://extensions`, enable **Developer mode**
 3. **Load unpacked** → select the `dist/` folder
-
-### Load in Firefox
-
-1. Run `npm run build`
-2. Open `about:debugging`, **Load Temporary Add-on…** → select `dist/manifest.json`
-3. (Publishing to AMO later requires a gecko id in the manifest.)
 
 > After changing code: run `npm run build`, then click the **refresh** icon on
 > the extension's card in the extensions page.
@@ -88,29 +85,15 @@ through all snapshots of the page.
 ```
 src/
 ├── background/   Service worker: message relay, snapshot orchestration
-├── content/      Page context: DOM capture (M3 adds lazy-load + inlining)
+├── content/      Page context: DOM capture, lazy-load trigger, resource inlining
 ├── popup/        Timeline UI
 └── shared/       Types, IndexedDB layer, message protocol (unit-testable)
 ```
-
-## Roadmap
-
-See [REQUIREMENTS.md](./REQUIREMENTS.md) for the full plan.
-
-- **M1 Skeleton** — save current page → IndexedDB ✅
-- **M2 Timeline** — domain grouping, search, thumbnails, viewer entry ✅
-- **M3 Offline viewer** — resource inlining, lazy-load trigger, zero-network rendering ✅
-- **M4 Diff** — two-snapshot comparison with highlighted changes ✅
-- **Export** — download a snapshot as a standalone `.html` file ✅
-- **v2** — periodic auto-tracking ✅ · timeline scrubber ✅
-  - Track a page → Snapback snapshots it daily in a background tab (chrome.alarms sweep)
-  - Scrubber in the viewer slides through all snapshots of the page
 
 ## Polish
 
 - **Compressed thumbnails** — viewport screenshots downscaled to 240px JPEG
   (~30 KB instead of a multi-MB PNG)
-- **Interval picker** — tracked pages can be daily or weekly
 - **Keyboard shortcut** — `Ctrl+Shift+S` saves the current page without
   opening the popup
 - **Storage cleanup** — once snapshots pass 200 MB, a "Clean up" button appears
@@ -122,7 +105,7 @@ See [REQUIREMENTS.md](./REQUIREMENTS.md) for the full plan.
 - **PRIVACY.md** — privacy policy (all data local, no collection)
 - **Icons** — 16/32/48/128 (regenerate: `python scripts/generate-icons.py`)
 - **Screenshots** — `screenshots/` (regenerate: `node scripts/capture-store-assets.mjs`)
-- **gecko id** — `snapback@web-time-machine` in the manifest (Firefox AMO ready)
+- **gecko id** — `snapback@web-time-machine` in the manifest (for future Firefox support)
 
 ## Tests
 
