@@ -15,6 +15,20 @@ your timeline of saved pages and compare how they changed.
 - **Bilingual UI** — Chinese/English toggle in the popup and viewer; the
   extension name/description follows the browser language via `_locales`
 
+## Screenshots
+
+**Popup timeline** — snapshots grouped by domain/page, tracking cards at the bottom
+
+![popup timeline](photos/Snipaste_2026-12-11_14-17-21.png)
+
+**Auto-tracking cards** — status dot, click-to-rename title, toggle switch
+
+![tracking cards](photos/Snipaste_2026-12-11_14-17-51.png)
+
+**Schedule modal** — daily/weekly picker with a directly typable time input
+
+![schedule modal](photos/Snipaste_2026-12-11_14-18-06.png)
+
 ## Tech stack
 
 TypeScript (strict) · Vite + @crxjs/vite-plugin · Manifest V3 · IndexedDB (idb) ·
